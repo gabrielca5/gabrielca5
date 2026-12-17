@@ -37,11 +37,11 @@ def desenha(semanas):
     for coluna, semana in enumerate(semanas):
         for dia in semana["contributionDays"]:
             nivel = dia["contributionLevel"]
-            # o commit some quando a moto passa pela coluna dele
+            # o commit some quando a moto passa (88,9 px/s) e volta logo depois
             some = (
                 ""
                 if nivel == "NONE"
-                else f' class="q" style="animation-delay:{coluna * 9 / len(semanas):.2f}s"'
+                else f' class="q" style="animation-delay:{(85 + coluna * passo) / 88.9:.2f}s"'
             )
             celulas.append(
                 f'<rect x="{20 + coluna * passo:.1f}" y="{26 + dia["weekday"] * 15.1:.1f}" '
